@@ -10,4 +10,8 @@
 	</div>
 	<hr style="border: 1px solid; width: 100%;">
 	{% endfor %}
+	{% assign newspage = site.pages | where: "layout", "news" | first %}
+	{% if newspage %}
+	<p><a href="{{ newspage.url | relative_url }}">all news</a></p>
+	{% endif %}
 </div>

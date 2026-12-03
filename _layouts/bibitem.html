@@ -1,0 +1,10 @@
+{%- assign ref = reference -%}
+{%- if entry.doi -%}
+  {%- assign u = "https://doi.org/" | append: entry.doi -%}
+  {%- assign a = '<a href="' | append: u | append: '">' | append: u | append: '</a>' -%}
+  {%- assign ref = ref | replace: u, a -%}
+{%- elsif entry.url -%}
+  {%- assign a = '<a href="' | append: entry.url | append: '">' | append: entry.url | append: '</a>' -%}
+  {%- assign ref = ref | replace: entry.url, a -%}
+{%- endif -%}
+{{ ref }}{% if entry.eprint and entry.url == nil and entry.doi == nil %} arXiv:<a href="https://arxiv.org/abs/{{ entry.eprint }}">{{ entry.eprint }}</a>{% endif %}

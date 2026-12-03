@@ -1,0 +1,26 @@
+{% comment %}
+Static publication list, rendered at build time by jekyll-scholar
+(an alternative to biblio.html, which renders the .bib in the browser).
+Needs, in the site:
+  - gem 'jekyll-scholar' in the Gemfile (group :jekyll_plugins) and in `plugins:` in _config.yml
+  - a `scholar:` block in _config.yml, e.g.
+      scholar:
+        source: ./bibtex
+        bibliography: my.bib
+        sort_by: year,month
+        order: descending
+Not available on GitHub Pages builds (jekyll-scholar is not a whitelisted plugin).
+{% endcomment %}
+<div class="bibliography-static">
+{% assign sections = "@misc|@techreport:preprint;@article:journal papers;@inproceedings|@incollection:conference and workshop papers;@book:books;@phdthesis|@mastersthesis:other publications" | split: ";" %}
+{% for s in sections %}
+  {% assign parts = s | split: ":" %}
+  {% assign q = parts[0] | replace: "|", ", " %}
+  {% capture n %}{% bibliography_count --query {{ q }} %}{% endcapture %}
+  {% assign n = n | strip %}
+  {% if n != "0" %}
+  <h2>{{ parts[1] }}</h2>
+  {% bibliography --query {{ q }} --template bibitem %}
+  {% endif %}
+{% endfor %}
+</div>

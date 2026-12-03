@@ -50,6 +50,27 @@ bibfiles:
 Use `layout: publications` for the publication page to automatically display 
 the entries in the bib files.  
 
+##### Static publication list (jekyll-scholar)
+
+As an alternative, `{% include biblio-scholar.html %}` builds the list at build time
+with [jekyll-scholar](https://github.com/inukshuk/jekyll-scholar), so it needs no
+JavaScript and search engines can read it. Same sections as the default list.
+DOIs and URLs become links; arXiv preprints get an arXiv link.
+It does not work on GitHub Pages builds (jekyll-scholar is not an allowed plugin).
+
+Add `gem 'jekyll-scholar'` to the `:jekyll_plugins` group of your `Gemfile`, then in `_config.yml`:
+
+```
+plugins:
+  - jekyll-scholar
+
+scholar:
+  source: ./bibtex                 # folder with the bib file
+  bibliography: my.bib
+  sort_by: year,month
+  order: descending
+```
+
 #### People
 
 Place one file for each member of your group in the `_people` folder with the following content:

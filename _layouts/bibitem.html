@@ -1,10 +1,23 @@
-{%- assign ref = reference -%}
-{%- if entry.doi -%}
-  {%- assign u = "https://doi.org/" | append: entry.doi -%}
-  {%- assign a = '<a href="' | append: u | append: '">' | append: u | append: '</a>' -%}
-  {%- assign ref = ref | replace: u, a -%}
-{%- elsif entry.url -%}
-  {%- assign a = '<a href="' | append: entry.url | append: '">' | append: entry.url | append: '</a>' -%}
-  {%- assign ref = ref | replace: entry.url, a -%}
-{%- endif -%}
-{{ ref }}{% if entry.eprint and entry.url == nil and entry.doi == nil %} arXiv:<a href="https://arxiv.org/abs/{{ entry.eprint }}">{{ entry.eprint }}</a>{% endif %}
+{%- comment -%}
+One entry of the static publication list (biblio-scholar.html).
+Same fields and order as the bibtex-js template in biblio.html.
+{%- endcomment -%}
+{%- capture authors -%}
+{%- for a in entry.author_array -%}
+{%- unless forloop.first -%}{%- if forloop.last %} and {% else %}, {% endif -%}{%- endunless -%}
+{%- if a.first and a.first != "" %}{{ a.first }} {% endif -%}{%- if a.von and a.von != "" %}{{ a.von }} {% endif -%}{{ a.last }}
+{%- endfor -%}
+{%- endcapture -%}
+<span class="bib-title">{{ entry.title }}</span>
+{%- if authors != "" %}<div class="bib-authors">{{ authors }}</div>{% endif %}
+{% if entry.booktitle %}<em>{{ entry.booktitle }}</em>,{% if entry.address %} {{ entry.address }},{% endif %}{% endif %}
+{% if entry.journal %}<em>{{ entry.journal }}</em>{% endif %}
+{% if entry.publisher %}{{ entry.publisher }}{% endif %}
+{% if entry.school %}{{ entry.school }}{% endif %}
+{% if entry.volume %}{{ entry.volume }}{% if entry.number %}({{ entry.number }}){% endif %}{% if entry.pages %}:{{ entry.pages | replace: "--", "–" }},{% endif %}{% endif %}
+{% if entry.edition %}{{ entry.edition }} ed.,{% endif %} {{ entry.year }}
+{%- if entry.url %} | <a href="{{ entry.url }}">{{ entry.url }}</a>{% endif %}
+{%- if entry.doi %} | <a href="https://doi.org/{{ entry.doi }}">{{ entry.doi }}</a>{% endif %}
+{%- if entry.eprint %}{% assign ep = entry.eprinttype | append: entry.archiveprefix | downcase %}{% if ep == "arxiv" and entry.url == nil %} | <a href="https://arxiv.org/abs/{{ entry.eprint }}">arXiv:{{ entry.eprint }}</a>{% endif %}{% endif %}
+{%- if entry.pdf %} | <a href="{{ entry.pdf }}">pdf</a>{% endif %}
+<div><button onclick="bibToggle(this)">bibtex</button><div class="bibtexout closed"><pre>{{ entry.bibtex | xml_escape }}</pre></div></div>

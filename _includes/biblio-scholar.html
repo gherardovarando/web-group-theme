@@ -20,7 +20,17 @@ Not available on GitHub Pages builds (jekyll-scholar is not a whitelisted plugin
   {% assign n = n | strip %}
   {% if n != "0" %}
   <h2>{{ parts[1] }}</h2>
-  {% bibliography --query {{ q }} --template bibitem %}
+  {% bibliography --query {{ q }} --template bibitem --bibliography_list_tag ul %}
   {% endif %}
 {% endfor %}
 </div>
+
+<style>
+.bibliography-static .bib-title { font-weight: bold; }
+.bibliography-static li { margin-bottom: 0.8em; }
+.bibliography-static button { margin-top: 0.3em; }
+.bibliography-static pre { white-space: pre-wrap; margin: 0; }
+</style>
+<script>
+function bibToggle(b){ b.nextElementSibling.classList.toggle("closed"); }
+</script>
